@@ -1,0 +1,186 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@layouts/Base.astro';
+import { site, socials, shortBio } from '@data/site';
+import press1 from '../assets/images/ess/portrait-purple-wide.jpeg';
+import press2 from '../assets/images/ess/studio-bw.jpeg';
+import press3 from '../assets/images/ess/portrait-purple.jpeg';
+import press4 from '../assets/images/ess/portrait-grey.jpeg';
+
+const pressShots = [
+  { img: press1, file: '/press/ess-press-1.jpg', alt: 'Ess, purple-lit portrait (landscape)' },
+  { img: press2, file: '/press/ess-press-2.jpg', alt: 'Ess in the studio, black and white' },
+  { img: press3, file: '/press/ess-press-3.jpg', alt: 'Ess, purple-lit portrait' },
+  { img: press4, file: '/press/ess-press-4.jpg', alt: 'Ess, natural-light portrait' },
+];
+
+const enquiry = encodeURIComponent(
+  'Hi Ess,\n\nEvent / venue:\nDate:\nLocation:\nSet length:\nSound system needed (yes / no):\n\nThanks,'
+);
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent('Booking enquiry')}&body=${enquiry}`;
+---
+
+<Base title="Bookings & Press" description="Book Ess — The Sound Man for club nights, festivals and private events. Press bio, photos and logo downloads.">
+  <header class="page-header">
+    <div class="container">
+      <span class="eyebrow">Bookings & press</span>
+      <h1>Book Ess</h1>
+      <p>Club nights, festivals and private events. Ess can play on his own custom-built sound system or yours.</p>
+    </div>
+  </header>
+
+  <section class="bookings-contact">
+    <div class="container bookings-contact-grid">
+      <div class="bookings-card">
+        <h2>Get in touch</h2>
+        <p>Tell us the date, venue, location, set length and whether you need the sound system.</p>
+        <a href={mailto} class="btn btn-primary">Send a booking enquiry</a>
+        <a href={`mailto:${site.email}`} class="bookings-email">{site.email}</a>
+      </div>
+      <div class="bookings-bio">
+        <h2>Short bio</h2>
+        <p>{shortBio}</p>
+        <p class="bookings-music">
+          Music:{' '}
+          {
+            socials
+              .filter((s) => s.label === 'SoundCloud' || s.label === 'YouTube')
+              .map((s, i) => (
+                <>
+                  {i > 0 && ' · '}
+                  <a href={s.href} target="_blank" rel="noopener noreferrer">
+                    {s.label} ↗
+                  </a>
+                </>
+              ))
+          }
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Press kit</span>
+        <h2>Photos & logo</h2>
+        <p>High-resolution downloads for listings, posters and press.</p>
+      </div>
+      <ul class="press-grid">
+        {
+          pressShots.map((shot, i) => (
+            <li class="press-item">
+              <Image src={shot.img} alt={shot.alt} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 25vw" class="press-img" />
+              <a href={shot.file} download class="press-download">
+                Download photo {i + 1} ↓
+              </a>
+            </li>
+          ))
+        }
+        <li class="press-item press-logo">
+          <div class="press-logo-box">
+            <img src="/press/ess-logo.png" alt="Ess — The Sound Man logo" loading="lazy" width="2000" height="2000" />
+          </div>
+          <a href="/press/ess-logo.png" download class="press-download">
+            Download logo (PNG) ↓
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .bookings-contact {
+    padding-bottom: var(--space-10xl);
+  }
+
+  .bookings-contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-6xl);
+    align-items: start;
+  }
+
+  .bookings-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+    align-items: flex-start;
+    padding: var(--space-5xl);
+    background: var(--color-bg-light);
+    border-top: 4px solid var(--color-primary);
+  }
+
+  .bookings-email {
+    font-size: var(--text-sm);
+    word-break: break-all;
+  }
+
+  .bookings-bio h2 {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .bookings-bio p {
+    font-size: var(--text-lg);
+  }
+
+  .bookings-music {
+    margin-top: var(--space-2xl);
+  }
+
+  .section-header p {
+    font-size: var(--text-lg);
+  }
+
+  .press-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-3xl);
+  }
+
+  .press-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .press-item :global(.press-img),
+  .press-logo-box {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    background: var(--color-bg-light);
+  }
+
+  .press-logo-box {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .press-logo-box img {
+    width: 180%;
+    height: auto;
+  }
+
+  .press-download {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 900px) {
+    .bookings-contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bookings-card {
+      padding: var(--space-3xl);
+    }
+  }
+</style>

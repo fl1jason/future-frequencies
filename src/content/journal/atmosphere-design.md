@@ -1,10 +1,10 @@
 ---
-id: atmosphere-design
-title: How We Design Immersive Environments
-pillar: Atmosphere
-date: Jul 14, 2026
-excerpt: Creating spaces where sound, light, and community converge.
-image: /images/HowWeDesignImmersiveEnvironments.png
+title: "How We Design Immersive Environments"
+category: "Atmosphere"
+date: 2026-07-14
+excerpt: "Creating spaces where sound, light, and community converge."
+image: ./images/HowWeDesignImmersiveEnvironments.png
+imageAlt: "Hands resting beside a vintage mixer and a notebook"
 ---
 
 An immersive environment is more than just good sound. It's a carefully orchestrated convergence of sound, visual presentation, spatial design, and community.

@@ -1,80 +1,73 @@
-# Future Frequencies — Claude Project Guidelines
+# Ess — The Sound Man: Claude Project Guidelines
 
 ## Overview
 
-This is a modern Astro + React website for Future Frequencies, an immersive deep house music brand. The site emphasizes performance, beautiful design, and a premium underground aesthetic.
+Astro + React artist website for **Ess — The Sound Man**, a West London deep/organic house DJ rooted in UK sound-system culture. Rebranded in December 2026 from the earlier "Future Frequencies" / "resonance" events brand.
+
+**Source of truth for the brand:** `rebrand/BRAND GUIDLINES.pdf` (plus bios, one-sheet and photos in `rebrand/`). Use "Ess" as the name (the guidelines' "YES ESS" is not used on the site).
 
 ## Tech Stack
 
 - **Framework**: Astro (static generation)
-- **Components**: React (for interactive elements like MagicRings)
+- **Components**: React for interactive pieces (radio status, MagicRings); `.astro` components for static sections
 - **Styling**: CSS with design tokens (no CSS-in-JS)
-- **3D**: Three.js (shaders)
-- **Deployment**: Static hosting (Netlify, Vercel)
+- **3D**: Three.js (MagicRings hero shader)
+- **Deployment**: Render, auto-deploys on push to `main` (see `render.yaml`)
 
 ## Design Principles
 
 ### Visual Identity
 
-- **Color Palette**: Warm, natural colors (burnt copper, charcoal, warm white)
-- **Typography**: League Spartan (display), Inter (body)
-- **Aesthetic**: Japanese minimalism, editorial photography, luxury hospitality
-- **Never**: Neon nightclub vibes, cheesy, over-designed, corporate
+- **Colour palette**: black `#080808` and white as the foundation (75–90%), neon green `#B7FF00` for focal points and calls to action, neon purple `#A100FF` as a supporting accent. Restrained neon, never on every element.
+- **Typography**: Archivo at 125% width, weight 900, uppercase (display); Inter (body). Two families only.
+- **Aesthetic**: high contrast, strong blocks, oversized type, waveform lines, subtle frequency rings, generous space
+- **Never**: clutter, competing effects, flashy EDM styling, over-designed logo treatments, fake social proof or sold-out claims, health claims
 
 ### Motion
 
-- Slow, immersive animations
-- Fade, blur, parallax, smooth scrolling
-- The site should "breathe"
-- Performance first — no unnecessary animations
+- Gentle pulse, scan or flicker; nothing that competes with the music
+- Respect `prefers-reduced-motion` (handled globally in tokens.css)
 
 ### Photography
 
-- Documentary style (real moments, not staged)
-- Sound system details, speaker cones, haze, warm lighting
-- Textures, hands on equipment, people dancing naturally
-- Behind-the-scenes, venue transformation
-- Never bottle service or cheesy club imagery
+- Documentary, intimate, dark, warm and cinematic; preserve skin tones
+- Ess listening, selecting, mixing; speaker stacks, cones, hands on controls; real rooms and crowds captured respectfully
+- Avoid generic DJ stock photos, over-saturated neon filters, drug-related or spiritual stock imagery
+
+### Voice
+
+- Confident, grounded, human, specific. Invite people in; don't lecture.
+- Avoid overusing "healing", "conscious", "transformational", "life-changing"
 
 ## Project Structure
 
 ```
 src/
-├── components/      # React components (MagicRings, Hero, etc)
-├── layouts/        # Astro layouts (Base)
-├── pages/          # Astro pages (.astro files)
+├── assets/brand/   # Ess logo (full + small), Vibe25 logo
+├── assets/images/ess/  # Photos of Ess (optimised at build time)
+├── components/     # React (.tsx) and static Astro (.astro) components
+├── layouts/        # Base.astro (head/meta, Navbar, Footer)
+├── content/journal/ # Journal articles (Markdown) and their images
+├── pages/          # index, listen, mixes, events, journal, about, bookings
 ├── styles/         # tokens.css (design system)
-├── config/         # Configuration
-├── data/           # Content (events, journal posts)
-└── utils/          # Helpers
+├── data/           # site.ts, radio.ts, events.ts, mixes.ts — edit content here
+└── utils/          # useRadioStatus hook
+public/press/       # Downloadable press photos and logo
 ```
 
 ## Key Files to Know
 
-- **`src/styles/tokens.css`** — All design tokens (colors, spacing, typography). Edit this to theme the entire site.
-- **`src/components/Hero.tsx`** — Main hero section with MagicRings animation
+- **`src/data/site.ts`** — name, brand line, email, socials, nav, short bio
+- **`src/data/radio.ts`** — radio show schedule (Vibe25 Radio, Fridays), first show date, stream URL; on-air logic
+- **`src/data/events.ts`** — upcoming events
+- **`src/data/mixes.ts`** — Mixcloud recordings (paste the path from the Mixcloud URL)
+- **`src/styles/tokens.css`** — all design tokens
+- **`src/components/ListenLive.tsx`** — Listen Live page: live player when on air, show advert otherwise. Preview states with `?radio=live|scheduled|coming-soon`.
 - **`src/components/MagicRings.tsx`** — Three.js shader-based ring animation
-- **`astro.config.mjs`** — Build configuration
-- **`tsconfig.json`** — Path aliases (@components, @layouts, etc)
 
-## Theming
+### Journal
 
-The site supports multiple themes via CSS custom properties. All colors are in `tokens.css`:
-
-```css
-:root {
-  --color-primary: #c1633f;        /* Change brand color here */
-  --color-bg-dark: #17140f;        /* Main background */
-  --color-text-primary: #f3ede4;   /* Main text */
-  /* ... etc */
-}
-
-/* Add alternative themes: */
-:root[data-theme="cool"] { --color-primary: #4a90e2; }
-:root[data-theme="warm"] { --color-primary: #d4a574; }
-```
-
-To enable theme switching, add `data-theme` attribute to `<html>` tag or use JavaScript to toggle it.
+Articles are Markdown files in `src/content/journal/` (an Astro content collection, schema in `src/content.config.ts`). The file name is the URL slug. Copy `src/content/journal/_template.md` to start a new one; photos go in `src/content/journal/images/`. `draft: true` shows the article in `npm run dev` but leaves it out of the production build.
 
 ## Building Sections
 
@@ -190,7 +183,7 @@ npm run astro      # Run astro CLI commands
 - Build locally before committing: `npm run build`
 - Check console for errors/warnings
 - Test on mobile breakpoints
-- Verify theme switching works
+- Check the Listen Live page with ?radio=live, ?radio=scheduled and ?radio=coming-soon
 
 ## Git Workflow
 
@@ -209,7 +202,7 @@ npm run astro      # Run astro CLI commands
 
 ### Colors (Edit in tokens.css)
 ```
---color-primary                /* Brand color (default: burnt copper) */
+--color-primary                /* Neon green #B7FF00: focal points, CTAs */
 --color-bg-dark                /* Main background */
 --color-bg-darker              /* Section backgrounds */
 --color-text-primary           /* Main text */
@@ -221,7 +214,7 @@ npm run astro      # Run astro CLI commands
 
 ### Typography
 ```
---font-display                 /* League Spartan (headings) */
+--font-display                 /* Archivo, 125% width, 900 (headings) */
 --font-body                    /* Inter (body) */
 --font-mono                    /* Monospace (code/meta) */
 

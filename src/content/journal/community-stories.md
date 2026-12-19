@@ -1,13 +1,13 @@
 ---
-id: community-stories
-title: Stories From Our Community
-pillar: Community
-date: Jul 13, 2026
-excerpt: Why community is at the heart of everything we do.
-image: /images/HowWeBuildAtmosphere.png
+title: "Stories From Our Community"
+category: "Community"
+date: 2026-07-13
+excerpt: "Why community is at the heart of everything we do."
+image: ./images/HowWeBuildAtmosphere.png
+imageAlt: "A single beam of light cutting through haze in an empty room"
 ---
 
-Future Frequencies isn't about the brand or the events—it's about the community. Every event we create is an opportunity to bring together people who value authenticity, quality, and genuine connection.
+Ess — The Sound Man isn't about the brand or the events—it's about the community. Every event we create is an opportunity to bring together people who value authenticity, quality, and genuine connection.
 
 Our community spans different backgrounds, ages, and experiences. What unites them is a shared appreciation for immersive sound design and the desire to be part of something intentional and real. They're people who choose to step away from the mainstream, who value substance over spectacle.
 

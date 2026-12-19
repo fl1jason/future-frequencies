@@ -1,0 +1,127 @@
+---
+import { mixes, mixcloudEmbedUrl } from '@data/mixes';
+import { socials } from '@data/site';
+
+interface Props {
+  limit?: number;
+}
+
+const { limit } = Astro.props;
+const shown = limit ? mixes.slice(0, limit) : mixes;
+const soundcloud = socials.find((s) => s.label === 'SoundCloud');
+const youtube = socials.find((s) => s.label === 'YouTube');
+---
+
+{
+  shown.length > 0 ? (
+    <ul class="mix-list">
+      {shown.map((mix) => (
+        <li class="mix-item">
+          <div class="mix-info">
+            {mix.date && <span class="mix-date">{mix.date}</span>}
+            <h3 class="mix-title">{mix.title}</h3>
+            {mix.description && <p class="mix-desc">{mix.description}</p>}
+          </div>
+          <iframe
+            class="mix-embed"
+            src={mixcloudEmbedUrl(mix.mixcloudPath)}
+            title={`${mix.title} on Mixcloud`}
+            width="100%"
+            height="120"
+            loading="lazy"
+            allow="autoplay"
+          />
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <div class="mix-empty">
+      <p class="mix-empty-title">Radio recordings land here after each show.</p>
+      <p>Until then, find Ess's sets on SoundCloud and YouTube.</p>
+      <div class="mix-empty-actions">
+        {soundcloud && (
+          <a href={soundcloud.href} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            SoundCloud ↗
+          </a>
+        )}
+        {youtube && (
+          <a href={youtube.href} class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+            YouTube ↗
+          </a>
+        )}
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .mix-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xl);
+  }
+
+  .mix-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-3xl);
+    align-items: center;
+    padding-top: var(--space-3xl);
+    border-top: 1px solid var(--color-border-medium);
+  }
+
+  .mix-date {
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--ls-ultra);
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .mix-title {
+    margin-top: var(--space-sm);
+  }
+
+  .mix-desc {
+    margin-top: var(--space-md);
+    font-size: var(--text-sm);
+  }
+
+  .mix-embed {
+    border: 0;
+    display: block;
+  }
+
+  .mix-empty {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    align-items: flex-start;
+    padding: var(--space-5xl);
+    border: 1px dashed var(--color-border-light);
+  }
+
+  .mix-empty-title {
+    font-size: var(--text-xl);
+    color: var(--color-text-primary);
+  }
+
+  .mix-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+  }
+
+  @media (max-width: 800px) {
+    .mix-item {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    .mix-empty {
+      padding: var(--space-3xl) var(--space-2xl);
+    }
+  }
+</style>

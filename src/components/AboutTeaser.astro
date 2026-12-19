@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/images/ess/studio-bw.jpeg';
+---
+
+<section class="section about-teaser">
+  <div class="container about-teaser-grid">
+    <div class="about-teaser-image">
+      <Image src={portrait} alt="Ess in the studio, in front of a wall of audio equipment" widths={[480, 800]} sizes="(max-width: 800px) 100vw, 40vw" />
+    </div>
+    <div class="about-teaser-text">
+      <span class="eyebrow">The Sound Man</span>
+      <h2>Southall roots. Sound-system soul.</h2>
+      <p>
+        Ess grew up in Southall, West London, surrounded by sound-system culture and the dub music of its Jamaican
+        heritage. His journey has moved from dub reggae to deep, melodic and organic house — but the roots never left.
+      </p>
+      <p>
+        At the heart of it all is his own custom-built sound system. For Ess, the way music is played matters as much
+        as the music itself.
+      </p>
+      <a href="/about" class="btn btn-outline">The full story</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-teaser-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-8xl);
+    align-items: center;
+  }
+
+  .about-teaser-image {
+    position: relative;
+  }
+
+  .about-teaser-image::after {
+    content: '';
+    position: absolute;
+    inset: var(--space-lg) calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) var(--space-lg);
+    border: 2px solid var(--color-secondary);
+    z-index: -1;
+  }
+
+  .about-teaser-image :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .about-teaser-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+    align-items: flex-start;
+  }
+
+  .about-teaser-text p {
+    font-size: var(--text-lg);
+  }
+
+  @media (max-width: 800px) {
+    .about-teaser-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-5xl);
+    }
+  }
+</style>

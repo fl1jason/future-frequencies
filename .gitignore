@@ -36,3 +36,6 @@ yarn-error.log*
 
 # OS
 Thumbs.db
+
+# Client brand pack (contains private contact details; keep out of the public repo)
+/rebrand/

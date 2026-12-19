@@ -1,0 +1,250 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@layouts/Base.astro';
+import portraitPurple from '../assets/images/ess/portrait-purple.jpeg';
+import portraitGrey from '../assets/images/ess/portrait-grey.jpeg';
+import studio from '../assets/images/ess/studio-bw.jpeg';
+// Copy adapted from rebrand/Long Bio.pdf
+---
+
+<Base
+  title="About"
+  description="Ess grew up in Southall, West London, immersed in sound-system culture. Now he brings deep, organic house to the dancefloor through his own custom-built sound system."
+>
+  <header class="about-hero">
+    <div class="container about-hero-grid">
+      <div class="about-hero-text">
+        <span class="eyebrow">About</span>
+        <h1>The Sound Man</h1>
+        <p class="about-lede">
+          A West London DJ rooted in sound-system culture, bringing melodic and organic house to the dancefloor through a
+          powerful, bass-heavy sound.
+        </p>
+      </div>
+      <div class="about-hero-image">
+        <Image
+          src={portraitPurple}
+          alt="Portrait of Ess lit in purple"
+          widths={[480, 800]}
+          sizes="(max-width: 900px) 100vw, 40vw"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </header>
+
+  <section class="section about-chapter">
+    <div class="container about-chapter-grid">
+      <span class="about-num">01</span>
+      <div>
+        <h2>Roots</h2>
+        <p>
+          Ess grew up in Southall, West London, immersed in sound-system culture and surrounded by a musical tradition
+          deeply connected to Jamaican heritage: dub music. Growing up in an area shaped by that culture gave him a
+          distinctive relationship with sound systems.
+        </p>
+        <p>
+          Having been involved in music for a long time, his journey has evolved from playing dub reggae to exploring
+          deep, melodic and organic house. He is a developing artist, continuing to refine his sound while staying true to
+          the roots that shaped him.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-chapter">
+    <div class="container about-chapter-grid">
+      <span class="about-num">02</span>
+      <div>
+        <h2>The music</h2>
+        <p>
+          Musically, Ess is driven by weighty basslines, intricate rhythms and a curiosity for music beyond the obvious. An
+          underground purist with the instincts of a musical craftsman, he is constantly searching for unheard sounds
+          rather than following trends.
+        </p>
+        <p>
+          His sets are journeys built around discovery, energy and the connection between records, giving dancers the
+          freedom to get lost in the music.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-feature">
+    <div class="container about-feature-grid">
+      <div class="about-feature-image">
+        <Image src={studio} alt="Ess in the studio" widths={[480, 800]} sizes="(max-width: 900px) 100vw, 45vw" />
+      </div>
+      <div class="about-feature-text">
+        <span class="about-num">03</span>
+        <h2>The sound system</h2>
+        <p>
+          At the heart of Ess — The Sound Man is his custom-built sound system. He believes the way music is played
+          matters as much as the music itself, and he's currently building an even more powerful rig to deepen that
+          experience.
+        </p>
+        <p>
+          His vision is to create dancefloors where people can surrender to the rhythm, move without self-consciousness
+          and reach a complete flow state. The dancefloor is where music and movement become the experience itself.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-chapter">
+    <div class="container about-chapter-grid">
+      <span class="about-num">04</span>
+      <div>
+        <h2>Away from the decks</h2>
+        <p>
+          Ess is straight-talking, humorous, raw, caring and playful. He's comfortable bringing humour to a room, but he
+          takes the sound seriously. There's no manufactured mystique or pretence — he wants people to feel welcome, let
+          go and enjoy themselves.
+        </p>
+        <p>
+          Through Ess — The Sound Man, he is building his own world around sound-system culture, musical discovery and
+          dance, driven by the belief that the right music, played through the right sound system, can take people
+          somewhere beyond the everyday.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-close">
+    <div class="container about-close-grid">
+      <div class="about-close-image">
+        <Image src={portraitGrey} alt="Portrait of Ess" widths={[400, 700]} sizes="(max-width: 900px) 100vw, 30vw" />
+      </div>
+      <div class="about-close-text">
+        <blockquote>
+          “For me, it's never just about volume. It's the weight, detail and feeling of sound in a room — and what happens
+          when people move together.”
+        </blockquote>
+        <div class="about-close-actions">
+          <a href="/listen" class="btn btn-primary">Listen live</a>
+          <a href="/bookings" class="btn btn-outline">Book Ess</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about-hero {
+    padding: var(--space-9xl) 0 var(--space-8xl);
+    background: radial-gradient(circle at 80% 30%, var(--color-secondary-glow), transparent 50%);
+  }
+
+  .about-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-8xl);
+    align-items: center;
+  }
+
+  .about-hero-text h1 {
+    margin-top: var(--space-lg);
+  }
+
+  .about-lede {
+    margin-top: var(--space-3xl);
+    max-width: 560px;
+    font-size: var(--text-2xl);
+    color: var(--color-text-primary);
+  }
+
+  .about-hero-image :global(img),
+  .about-feature-image :global(img),
+  .about-close-image :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .about-chapter-grid {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 760px);
+    gap: var(--space-4xl);
+  }
+
+  .about-num {
+    font-family: var(--font-display);
+    font-stretch: var(--font-display-stretch);
+    font-weight: var(--font-display-weight);
+    font-size: var(--text-4xl);
+    line-height: 1;
+    color: var(--color-primary);
+  }
+
+  .about-chapter h2,
+  .about-feature h2 {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .about-chapter p,
+  .about-feature p {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-xl);
+  }
+
+  .about-feature {
+    padding: var(--space-10xl) 0;
+    background: var(--color-bg-light);
+  }
+
+  .about-feature-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-8xl);
+    align-items: center;
+  }
+
+  .about-feature-text .about-num {
+    display: block;
+    margin-bottom: var(--space-lg);
+  }
+
+  .about-close-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--space-8xl);
+    align-items: center;
+  }
+
+  .about-close blockquote {
+    font-family: var(--font-display);
+    font-stretch: var(--font-display-stretch);
+    font-weight: var(--font-display-weight);
+    font-size: clamp(22px, 2.8vw, 34px);
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+    border-left: 4px solid var(--color-primary);
+    padding-left: var(--space-3xl);
+  }
+
+  .about-close-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+    margin-top: var(--space-5xl);
+  }
+
+  @media (max-width: 900px) {
+    .about-hero-grid,
+    .about-feature-grid,
+    .about-close-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-5xl);
+    }
+
+    .about-chapter-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    .about-hero {
+      padding: var(--space-7xl) 0;
+    }
+  }
+</style>

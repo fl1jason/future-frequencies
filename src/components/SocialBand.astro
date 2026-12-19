@@ -1,0 +1,70 @@
+---
+import { socials } from '@data/site';
+---
+
+<section class="section social-band">
+  <div class="container social-band-inner">
+    <div>
+      <span class="eyebrow">Find your people</span>
+      <h2>Follow the journey</h2>
+      <p>New dates, track IDs, mixes and the radio launch — posted first on socials.</p>
+    </div>
+    <ul class="social-band-links">
+      {
+        socials.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener noreferrer">
+              {s.label} <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .social-band-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-6xl);
+    align-items: center;
+  }
+
+  .social-band-inner h2 {
+    margin-top: var(--space-md);
+  }
+
+  .social-band-inner p {
+    margin-top: var(--space-lg);
+    font-size: var(--text-lg);
+  }
+
+  .social-band-links {
+    list-style: none;
+  }
+
+  .social-band-links a {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-xl) 0;
+    border-bottom: 1px solid var(--color-border-medium);
+    font-family: var(--font-display);
+    font-stretch: var(--font-display-stretch);
+    font-weight: var(--font-display-weight);
+    font-size: var(--text-2xl);
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+  }
+
+  .social-band-links a:hover {
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 800px) {
+    .social-band-inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-3xl);
+    }
+  }
+</style>

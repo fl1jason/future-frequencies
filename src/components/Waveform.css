@@ -1,0 +1,30 @@
+.waveform {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 64px;
+}
+
+.waveform-bar {
+  flex: 1;
+  min-width: 2px;
+  height: calc(var(--h) * 100%);
+  background: currentColor;
+  border-radius: 2px;
+  transform-origin: center;
+}
+
+.waveform-animated .waveform-bar {
+  animation: waveformPulse 1.4s ease-in-out infinite;
+  animation-delay: calc(var(--d) * -1);
+}
+
+@keyframes waveformPulse {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.45);
+  }
+}

@@ -1,46 +1,112 @@
 ---
 import Base from '@layouts/Base.astro';
 import Hero from '@components/Hero';
-import AutumnSeries from '@components/AutumnSeries';
-import Philosophy from '@components/Philosophy';
-import About from '@components/About';
-import Journal from '@components/Journal';
-import Newsletter from '@components/Newsletter';
-import Footer from '@components/Footer';
+import RadioStrip from '@components/RadioStrip';
+import EventList from '@components/EventList.astro';
+import AboutTeaser from '@components/AboutTeaser.astro';
+import MixList from '@components/MixList.astro';
+import SocialBand from '@components/SocialBand.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getArticles } from '@utils/journal';
+import { site, socials, shortBio } from '@data/site';
+
+const latestArticles = (await getArticles()).slice(0, 3);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicGroup',
+  name: site.fullName,
+  alternateName: site.name,
+  description: shortBio,
+  url: site.url,
+  genre: ['Deep house', 'Organic house', 'Melodic house'],
+  foundingLocation: { '@type': 'Place', name: 'Southall, West London' },
+  sameAs: socials.map((s) => s.href),
+  email: site.email,
+};
 ---
 
-<Base title="resonance — Immersive Deep House Experiences">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "resonance",
-      "description": "Immersive deep house music experiences with premium sound systems and authentic community",
-      "url": "https://www.resonanceevents.co.uk",
-      "logo": "https://www.resonanceevents.co.uk/logo.png",
-      "sameAs": [
-        "https://www.instagram.com/futurefrequencies",
-        "https://www.facebook.com/futurefrequencies"
-      ],
-      "foundingDate": "2024",
-      "areaServed": {
-        "@type": "City",
-        "name": "Birmingham",
-        "addressCountry": "GB"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "Customer Service",
-        "email": "hello@futurefrequencies.co.uk"
-      }
-    }
-  </script>
+<Base>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
 
-  <Hero client:load theme="default" />
-  <AutumnSeries client:load theme="default" />
-  <Philosophy client:load theme="default" />
-  <About client:load theme="default" />
-  <Journal client:load theme="default" />
-  <Newsletter client:load theme="default" />
-  <Footer client:load theme="default" />
+  <Hero client:load />
+  <RadioStrip client:load />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header home-section-header">
+        <div>
+          <span class="eyebrow">Upcoming</span>
+          <h2>Where to catch Ess</h2>
+        </div>
+        <a href="/events" class="btn btn-outline">All events</a>
+      </div>
+      <EventList limit={3} />
+    </div>
+  </section>
+
+  <AboutTeaser />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header home-section-header">
+        <div>
+          <span class="eyebrow">Listen back</span>
+          <h2>Mixes</h2>
+        </div>
+        <a href="/mixes" class="btn btn-outline">All mixes</a>
+      </div>
+      <MixList limit={3} />
+    </div>
+  </section>
+
+  {
+    latestArticles.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <div class="section-header home-section-header">
+            <div>
+              <span class="eyebrow">The Journal</span>
+              <h2>Recent thinking</h2>
+            </div>
+            <a href="/journal" class="btn btn-outline">All articles</a>
+          </div>
+          <div class="home-journal-grid">
+            {latestArticles.map((a) => (
+              <ArticleCard article={a} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <SocialBand />
 </Base>
+
+<style>
+  .home-section-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-2xl);
+    flex-wrap: wrap;
+  }
+
+  .home-section-header h2 {
+    margin-top: var(--space-md);
+  }
+
+  .home-journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4xl);
+  }
+
+  @media (max-width: 900px) {
+    .home-journal-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-5xl);
+    }
+  }
+</style>
