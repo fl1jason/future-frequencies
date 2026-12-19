@@ -1,0 +1,135 @@
+---
+import Base from '@layouts/Base.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getArticles } from '@utils/journal';
+
+const articles = await getArticles();
+const categories = [...new Set(articles.map((a) => a.data.category))].sort();
+const count = (c: string) => articles.filter((a) => a.data.category === c).length;
+---
+
+<Base title="Journal" description="Thoughts on sound, sound systems, atmosphere, music discovery and dance culture from Ess — The Sound Man.">
+  <header class="page-header">
+    <div class="container">
+      <span class="eyebrow">The Journal</span>
+      <h1>Recent thinking</h1>
+      <p>Insights into sound, atmosphere and the art of immersive experiences.</p>
+    </div>
+  </header>
+
+  <section class="journal-body">
+    <div class="container">
+      <div class="journal-filters" role="group" aria-label="Filter articles by category">
+        <button type="button" class="journal-filter active" data-filter="all" aria-pressed="true">
+          All <span>{articles.length}</span>
+        </button>
+        {
+          categories.map((c) => (
+            <button type="button" class="journal-filter" data-filter={c} aria-pressed="false">
+              {c} <span>{count(c)}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <ul class="journal-list">
+        {
+          articles.map((article, i) => (
+            <li data-category={article.data.category}>
+              <ArticleCard article={article} layout="row" eager={i < 2} />
+            </li>
+          ))
+        }
+      </ul>
+
+      {articles.length === 0 && <p>New articles are on the way.</p>}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.journal-filter');
+  const items = document.querySelectorAll<HTMLLIElement>('.journal-list > li');
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      buttons.forEach((b) => {
+        const active = b === button;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      items.forEach((item) => {
+        item.hidden = filter !== 'all' && item.dataset.category !== filter;
+      });
+    });
+  });
+</script>
+
+<style>
+  .journal-body {
+    padding-bottom: var(--space-10xl);
+  }
+
+  .journal-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-bottom: var(--space-6xl);
+  }
+
+  .journal-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-xl);
+    background: transparent;
+    border: 1px solid var(--color-border-light);
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      color var(--duration-base) var(--easing-ease-out),
+      border-color var(--duration-base) var(--easing-ease-out),
+      background var(--duration-base) var(--easing-ease-out);
+  }
+
+  .journal-filter span {
+    color: var(--color-text-muted);
+  }
+
+  .journal-filter:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  .journal-filter.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+  }
+
+  .journal-filter.active span {
+    color: var(--color-text-on-primary);
+    opacity: 0.6;
+  }
+
+  .journal-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .journal-list li {
+    padding: var(--space-4xl) 0;
+    border-top: 1px solid var(--color-border-medium);
+  }
+
+  .journal-list li:last-child {
+    border-bottom: 1px solid var(--color-border-medium);
+  }
+</style>

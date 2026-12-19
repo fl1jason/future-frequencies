@@ -1,13 +1,13 @@
 ---
-id: sound-matters
-title: Why Sound Matters More Than Volume
-pillar: Sound System
-date: Jul 17, 2026
-excerpt: Exploring the philosophy and practice behind creating immersive deep house experiences that transcend the ordinary.
-image: /images/WhySoundMattersMoreThanVolume.png
+title: "Why Sound Matters More Than Volume"
+category: "Sound System"
+date: 2026-07-17
+excerpt: "Exploring the philosophy and practice behind creating immersive deep house experiences that transcend the ordinary."
+image: ./images/WhySoundMattersMoreThanVolume.png
+imageAlt: "Close-up of a speaker cone in low, warm light"
 ---
 
-At Future Frequencies, we believe that true power in sound comes not from sheer decibels, but from precision, clarity, and intentional design. This is the philosophy that guides every decision we make about our sound systems.
+At Ess — The Sound Man, we believe that true power in sound comes not from sheer decibels, but from precision, clarity, and intentional design. This is the philosophy that guides every decision we make about our sound systems.
 
 The misconception that "louder is better" has plagued the nightlife industry for decades. In reality, a well-designed system playing at controlled volumes will create a more immersive, moving experience than a poorly-tuned system pushing maximum SPL.
 

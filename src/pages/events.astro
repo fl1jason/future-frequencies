@@ -1,8 +1,51 @@
 ---
 import Base from '@layouts/Base.astro';
-import EventsPage from '@components/EventsPage';
+import EventList from '@components/EventList.astro';
+import { site } from '@data/site';
 ---
 
-<Base title="Events — resonance" description="Upcoming events in the Autumn Series. Immersive deep house experiences.">
-  <EventsPage client:load theme="default" />
+<Base title="Events" description="Upcoming dates for Ess — The Sound Man: festivals, club nights and The Show.">
+  <header class="page-header">
+    <div class="container">
+      <span class="eyebrow">Upcoming</span>
+      <h1>Events</h1>
+      <p>No big-stage distance. Just proper sound, deep house and a room built for the dancefloor.</p>
+    </div>
+  </header>
+
+  <section class="events-body">
+    <div class="container">
+      <EventList />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container events-book">
+      <h2>Want Ess at your event?</h2>
+      <p>Club nights, festivals and private events — with or without his own sound system.</p>
+      <a href="/bookings" class="btn btn-primary">Bookings</a>
+      <a href={`mailto:${site.email}?subject=Booking%20enquiry`} class="events-email">{site.email}</a>
+    </div>
+  </section>
 </Base>
+
+<style>
+  .events-body {
+    padding-bottom: var(--space-10xl);
+  }
+
+  .events-book {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2xl);
+  }
+
+  .events-book p {
+    font-size: var(--text-lg);
+  }
+
+  .events-email {
+    font-size: var(--text-sm);
+  }
+</style>

@@ -1,47 +1,82 @@
 ---
 import Navbar from '@components/Navbar';
+import Footer from '@components/Footer';
+import { site } from '@data/site';
 import '@styles/tokens.css';
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
-  theme?: 'default' | 'cool' | 'warm';
+  image?: string;
 }
 
-const { title, description = 'resonance — Immersive Deep House Experiences', theme = 'default' } = Astro.props;
+const {
+  title,
+  description = `${site.fullName}. ${site.brandLine} Deep, organic house shaped by UK sound-system culture.`,
+  image = '/press/ess-press-1.jpg',
+} = Astro.props;
+
+const pageTitle = title ? `${title} — ${site.fullName}` : `${site.fullName} — ${site.brandLine}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
+const ogImage = new URL(image, Astro.site ?? site.url);
 ---
 
 <!doctype html>
-<html lang="en" data-theme={theme}>
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#080808" />
 
-    <!-- Preload fonts -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.fullName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700..900&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <slot name="head" />
   </head>
   <body>
-    <Navbar client:load theme={theme} />
-    <slot />
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Navbar client:load />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>
 
 <style is:global>
-  html {
-    overflow-x: hidden;
+  html,
+  body {
+    overflow-x: clip;
   }
 
-  body {
-    overflow-x: hidden;
+  .skip-link {
+    position: absolute;
+    left: var(--space-lg);
+    top: -100px;
+    z-index: var(--z-tooltip);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-primary);
+    color: var(--color-text-on-primary);
+    font-weight: var(--weight-semibold);
+  }
+
+  .skip-link:focus {
+    top: var(--space-lg);
   }
 </style>

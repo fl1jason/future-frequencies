@@ -1,0 +1,12 @@
+---
+import Base from '@layouts/Base.astro';
+import ListenLive from '@components/ListenLive';
+import { radio, formatSlot } from '@data/radio';
+---
+
+<Base
+  title="Listen Live"
+  description={`${radio.showName}: Ess live on ${radio.station}. ${formatSlot()}. Deep, soulful and organic house.`}
+>
+  <ListenLive client:load />
+</Base>

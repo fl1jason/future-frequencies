@@ -1,10 +1,10 @@
 ---
-id: music-discovery
-title: Underground Gems — June Selection
-pillar: Music Discovery
-date: Jul 12, 2026
-excerpt: Our favorite discoveries from June—emerging artists pushing the boundaries of deep house.
-image: /images/UndergroundGemsJuneSelection.png
+title: "Underground Gems — June Selection"
+category: "Music Discovery"
+date: 2026-07-12
+excerpt: "Our favorite discoveries from June—emerging artists pushing the boundaries of deep house."
+image: ./images/UndergroundGemsJuneSelection.png
+imageAlt: "A stack of vinyl records on a stone surface"
 ---
 
 Every month, we spend time digging through the underground to find the tracks that capture the essence of what we're trying to create. These are the artists and producers who are pushing deep house forward, who are finding new sounds while respecting the foundation.

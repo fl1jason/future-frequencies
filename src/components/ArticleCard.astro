@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import { formatArticleDate, type Article } from '@utils/journal';
+
+interface Props {
+  article: Article;
+  layout?: 'card' | 'row';
+  eager?: boolean;
+}
+
+const { article, layout = 'card', eager = false } = Astro.props;
+// The photo is decorative here: the title already names the link. imageAlt is used on the article page.
+const { title, category, date, excerpt, image, draft } = article.data;
+---
+
+<a href={`/journal/${article.id}`} class={`article-card article-card-${layout}`} data-category={category}>
+  <div class="article-card-image">
+    <Image
+      src={image}
+      alt=""
+      widths={[480, 800]}
+      sizes={layout === 'row' ? '(max-width: 800px) 100vw, 320px' : '(max-width: 800px) 100vw, 33vw'}
+      loading={eager ? 'eager' : 'lazy'}
+    />
+  </div>
+  <div class="article-card-body">
+    <div class="article-card-meta">
+      <span class="article-card-category">{category}</span>
+      <time datetime={date.toISOString().slice(0, 10)}>{formatArticleDate(date)}</time>
+      {draft && <span class="article-card-draft">Draft</span>}
+    </div>
+    <h3 class="article-card-title">{title}</h3>
+    {layout === 'row' && <p class="article-card-excerpt">{excerpt}</p>}
+    <span class="article-card-more">Read article →</span>
+  </div>
+</a>
+
+<style>
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    color: inherit;
+  }
+
+  .article-card-row {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: var(--space-4xl);
+    align-items: center;
+  }
+
+  .article-card-image {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--color-bg-light);
+  }
+
+  .article-card-image :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.9);
+    transition:
+      transform var(--duration-slower) var(--easing-ease-out),
+      filter var(--duration-slow) var(--easing-ease-out);
+  }
+
+  .article-card:hover .article-card-image :global(img) {
+    transform: scale(1.04);
+    filter: saturate(1);
+  }
+
+  .article-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    align-items: flex-start;
+  }
+
+  .article-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--ls-ultra);
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+  }
+
+  .article-card-category {
+    color: var(--color-primary);
+  }
+
+  .article-card-draft {
+    color: var(--color-secondary-light);
+  }
+
+  .article-card-title {
+    font-size: var(--text-2xl);
+    line-height: 1.2;
+    transition: color var(--duration-base) var(--easing-ease-out);
+  }
+
+  .article-card-row .article-card-title {
+    font-size: clamp(22px, 2.4vw, 30px);
+  }
+
+  .article-card:hover .article-card-title {
+    color: var(--color-primary);
+  }
+
+  .article-card-excerpt {
+    max-width: 560px;
+  }
+
+  .article-card-more {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--ls-widest);
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+    border-bottom: 1px solid var(--color-primary);
+    padding-bottom: 2px;
+  }
+
+  @media (max-width: 800px) {
+    .article-card-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+  }
+</style>

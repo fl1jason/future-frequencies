@@ -1,0 +1,199 @@
+.listen-stage {
+  position: relative;
+  padding: var(--space-10xl) 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 20%, var(--color-secondary-glow), transparent 45%),
+    var(--color-bg-dark);
+}
+
+.listen-stage.is-live {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(183, 255, 0, 0.14), transparent 45%),
+    radial-gradient(circle at 10% 90%, var(--color-secondary-glow), transparent 50%),
+    var(--color-bg-dark);
+}
+
+.listen-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: var(--space-8xl);
+  align-items: start;
+}
+
+.listen-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--ls-ultra);
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.listen-title {
+  margin-top: var(--space-2xl);
+  font-size: clamp(36px, 6.5vw, 84px);
+}
+
+.listen-slot {
+  margin-top: var(--space-lg);
+  font-size: var(--text-xl);
+  color: var(--color-text-primary);
+}
+
+.listen-wave {
+  margin: var(--space-5xl) 0;
+  height: 72px;
+  color: var(--color-secondary);
+}
+
+.is-live .listen-wave {
+  color: var(--color-primary);
+}
+
+.listen-live {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  align-items: flex-start;
+}
+
+.listen-live .audio-player {
+  width: 100%;
+}
+
+.btn-xl {
+  padding: var(--space-2xl) var(--space-4xl);
+  font-size: var(--text-base);
+}
+
+.listen-note {
+  color: var(--color-text-tertiary);
+  font-size: var(--text-base);
+}
+
+.listen-next {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.listen-next-label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--ls-ultra);
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.listen-next-date {
+  font-size: var(--text-lg);
+  color: var(--color-text-primary);
+}
+
+.listen-soon {
+  font-family: var(--font-display);
+  font-stretch: var(--font-display-stretch);
+  font-weight: var(--font-display-weight);
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.listen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  margin-top: var(--space-5xl);
+}
+
+.listen-station {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding: var(--space-2xl);
+  border: 1px solid var(--color-border-medium);
+  background: var(--color-bg-light);
+}
+
+.listen-station-link img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+}
+
+.listen-station-label {
+  font-size: var(--text-xs);
+  letter-spacing: var(--ls-ultra);
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.listen-station-name {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.listen-station-more {
+  margin-top: var(--space-md);
+  font-size: var(--text-sm);
+}
+
+.listen-points {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4xl);
+}
+
+.listen-points li {
+  padding-top: var(--space-2xl);
+  border-top: 2px solid var(--color-primary);
+}
+
+.listen-points h3 {
+  margin-bottom: var(--space-md);
+}
+
+.listen-again {
+  margin-top: var(--space-6xl);
+  font-size: var(--text-lg);
+}
+
+@media (max-width: 900px) {
+  .listen-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5xl);
+  }
+
+  .listen-station {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-lg);
+  }
+
+  .listen-station-link img {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 0;
+  }
+
+  .listen-points {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .listen-stage {
+    padding: var(--space-8xl) 0;
+  }
+}

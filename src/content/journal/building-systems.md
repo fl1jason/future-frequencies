@@ -1,10 +1,10 @@
 ---
-id: building-systems
-title: Building Sound Systems That Move People
-pillar: Sound System
-date: Jul 15, 2026
-excerpt: The science and art of designing sound systems for deep house venues.
-image: /images/BuildingSoundSystemsThatMovePeople.png
+title: "Building Sound Systems That Move People"
+category: "Sound System"
+date: 2026-07-15
+excerpt: "The science and art of designing sound systems for deep house venues."
+image: ./images/BuildingSoundSystemsThatMovePeople.png
+imageAlt: "People dancing in a warm, hazy room"
 ---
 
 Building a sound system that truly moves people requires understanding both the technical specifications and the human experience. It's where science meets art.
@@ -22,4 +22,4 @@ But beyond the specifications, what really matters is how it feels. A great syst
 - Create an immersive soundfield that envelops rather than assaults
 - Handle peaks without distortion or fatigue
 
-This is what we're building toward at every Future Frequencies event.
+This is what we're building toward at every Ess event.

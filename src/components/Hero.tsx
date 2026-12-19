@@ -1,79 +1,52 @@
 import React from 'react';
 import MagicRings from './MagicRings';
+import logo from '../assets/brand/ess-logo.png';
+import { site } from '@data/site';
 import './Hero.css';
 
-interface HeroProps {
-  theme?: 'default' | 'cool' | 'warm';
-}
-
-export default function Hero({ theme = 'default' }: HeroProps) {
-  const colorMap = {
-    default: {
-      primary: '#c1633f',
-      secondary: '#f3ede4',
-    },
-    cool: {
-      primary: '#4a90e2',
-      secondary: '#2e5db8',
-    },
-    warm: {
-      primary: '#d4a574',
-      secondary: '#e8c4a0',
-    },
-  };
-
-  const colors = colorMap[theme];
-
+export default function Hero() {
   return (
     <section className="hero">
-      <div className="hero-background">
+      <div className="hero-background" aria-hidden="true">
         <MagicRings
-          color={colors.primary}
-          colorTwo={colors.secondary}
+          color="#b7ff00"
+          colorTwo="#a100ff"
           ringCount={5}
-          speed={0.8}
-          attenuation={8}
+          speed={0.6}
+          attenuation={9}
           lineThickness={2}
-          baseRadius={0.25}
+          baseRadius={0.28}
           radiusStep={0.12}
           scaleRate={0.08}
-          opacity={0.9}
+          opacity={0.55}
           blur={1}
-          noiseAmount={0.05}
+          noiseAmount={0.04}
           ringGap={1.6}
           fadeIn={0.6}
           fadeOut={0.4}
           followMouse={true}
-          mouseInfluence={0.15}
+          mouseInfluence={0.12}
           parallax={0.03}
           clickBurst={true}
         />
       </div>
-
-      <div className="hero-overlay"></div>
+      <div className="hero-overlay" aria-hidden="true"></div>
 
       <div className="hero-content">
-        <div className="hero-text">
-          <h1 className="hero-title">Designed</h1>
-          <h1 className="hero-title hero-title-secondary">To Be Felt.</h1>
-        </div>
-
-        <div className="hero-resonance">
-          <span className="resonance-word">RESONANCE</span>
-        </div>
-
+        <h1 className="hero-logo">
+          <img src={logo.src} alt={site.fullName} width={1293} height={402} fetchPriority="high" />
+        </h1>
+        <p className="hero-line">{site.brandLine}</p>
         <p className="hero-subtitle">
-          Immersive deep house experiences.
-          <br />
-          Powered by beautiful sound.
+          Deep, organic house from West London, played through his own sound system. Built for people who want to
+          lose themselves in the dance and feel the music.
         </p>
-
         <div className="hero-cta">
-          <a href="#events" className="cta-primary">
-            UPCOMING EVENTS
+          <a href="/listen" className="btn btn-primary">
+            Listen Live
           </a>
-          <a href="#about" className="cta-secondary">
-            WATCH THE JOURNEY
+          <a href="/events" className="btn btn-outline">
+            Upcoming Events
           </a>
         </div>
       </div>

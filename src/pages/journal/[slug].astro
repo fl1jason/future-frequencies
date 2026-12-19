@@ -1,0 +1,233 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '@layouts/Base.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getArticles, formatArticleDate, readingTime, type Article } from '@utils/journal';
+import { site } from '@data/site';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article, articles } }));
+}
+
+interface Props {
+  article: Article;
+  articles: Article[];
+}
+
+const { article, articles } = Astro.props;
+const { title, category, date, excerpt, image, imageAlt } = article.data;
+const { Content } = await render(article);
+
+// Same category first, then the most recent of the rest.
+const others = articles.filter((a) => a.id !== article.id);
+const related = [
+  ...others.filter((a) => a.data.category === category),
+  ...others.filter((a) => a.data.category !== category),
+].slice(0, 3);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description: excerpt,
+  datePublished: date.toISOString(),
+  author: { '@type': 'Person', name: site.fullName, url: site.url },
+  publisher: { '@type': 'Organization', name: site.fullName },
+  mainEntityOfPage: new URL(`/journal/${article.id}`, Astro.site ?? site.url).toString(),
+  articleSection: category,
+};
+---
+
+<Base title={title} description={excerpt} image={image.src}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+
+  <article class="article">
+    <header class="article-header">
+      <div class="container article-narrow">
+        <a href="/journal" class="article-back">← Journal</a>
+        <div class="article-meta">
+          <span class="article-category">{category}</span>
+          <time datetime={date.toISOString().slice(0, 10)}>{formatArticleDate(date)}</time>
+          <span>{readingTime(article.body)}</span>
+        </div>
+        <h1 class="article-title">{title}</h1>
+        <p class="article-excerpt">{excerpt}</p>
+      </div>
+    </header>
+
+    <figure class="article-image">
+      <Image src={image} alt={imageAlt} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+    </figure>
+
+    <div class="container article-narrow">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Keep reading</span>
+            <h2>More from the journal</h2>
+          </div>
+          <div class="related-grid">
+            {related.map((a) => (
+              <ArticleCard article={a} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .article-narrow {
+    max-width: 820px;
+  }
+
+  .article-header {
+    padding: var(--space-9xl) 0 var(--space-6xl);
+  }
+
+  .article-back {
+    display: inline-block;
+    margin-bottom: var(--space-4xl);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--ls-widest);
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+  }
+
+  .article-back:hover {
+    color: var(--color-primary);
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--ls-ultra);
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+  }
+
+  .article-category {
+    color: var(--color-primary);
+  }
+
+  .article-title {
+    margin-top: var(--space-xl);
+    font-size: clamp(32px, 5vw, 60px);
+  }
+
+  .article-excerpt {
+    margin-top: var(--space-2xl);
+    font-size: var(--text-xl);
+    color: var(--color-text-primary);
+  }
+
+  .article-image {
+    margin: 0 0 var(--space-7xl);
+  }
+
+  .article-image :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    object-fit: cover;
+  }
+
+  .prose {
+    padding-bottom: var(--space-10xl);
+    font-size: var(--text-lg);
+  }
+
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin-bottom: var(--space-2xl);
+    line-height: var(--lh-relaxed);
+    color: var(--color-text-secondary);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: var(--space-2xl);
+  }
+
+  .prose :global(li) {
+    margin-bottom: var(--space-sm);
+  }
+
+  .prose :global(li::marker) {
+    color: var(--color-primary);
+  }
+
+  .prose :global(h2) {
+    margin: var(--space-6xl) 0 var(--space-xl);
+    font-size: clamp(22px, 2.6vw, 30px);
+  }
+
+  .prose :global(h3) {
+    margin: var(--space-4xl) 0 var(--space-lg);
+  }
+
+  .prose :global(strong) {
+    color: var(--color-text-primary);
+  }
+
+  .prose :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose :global(blockquote) {
+    margin: var(--space-5xl) 0;
+    padding-left: var(--space-3xl);
+    border-left: 4px solid var(--color-primary);
+  }
+
+  .prose :global(blockquote p) {
+    font-family: var(--font-display);
+    font-stretch: var(--font-display-stretch);
+    font-weight: var(--font-display-weight);
+    font-size: var(--text-2xl);
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+  }
+
+  .prose :global(img) {
+    max-width: 100%;
+    height: auto;
+    margin: var(--space-3xl) 0;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4xl);
+  }
+
+  @media (max-width: 900px) {
+    .related-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-5xl);
+    }
+
+    .article-header {
+      padding: var(--space-7xl) 0 var(--space-4xl);
+    }
+  }
+</style>
